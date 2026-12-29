@@ -1,5 +1,5 @@
 // scrcpy 5.2 framing and input layout, informed by narkaTee/pi-roam-android
-// (MIT, Copyright 2026 Jan Ullrich; see vendor/scrcpy/NOTICE-pi-roam-android-MIT).
+// (MIT, Copyright 2026 Jan Ullrich; see licenses/pi-roam-android-MIT.txt).
 import { checkValue, int, lit, num, obj, oneOf, type Static, union } from "@earendil-works/pi-roam/v1";
 
 export const HEADER = 9; // key flag and timestamp (Float64 BE), then Annex B H.264.

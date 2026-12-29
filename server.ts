@@ -9,7 +9,7 @@ import { keyPackets, openScreen, touchPacket } from "./scrcpy.ts";
 import { HEADER, videoInput } from "./video-wire.ts";
 
 const PATH = androidEmulatorPlugin.route("live");
-const JAR = "vendor/scrcpy/scrcpy-server-v5.2";
+const JAR = "scrcpy/scrcpy-server-v5.2";
 const MAX_BUFFER = 512 * 1024;
 let watching = false;
 

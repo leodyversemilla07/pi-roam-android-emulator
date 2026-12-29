@@ -1,4 +1,4 @@
-// scrcpy 5.2's socket layout, informed by narkaTee/pi-roam-android (MIT notice in vendor/scrcpy).
+// scrcpy 5.2's socket layout, informed by narkaTee/pi-roam-android (MIT notice in licenses/pi-roam-android-MIT.txt).
 import { randomInt } from "node:crypto";
 import { connect, type Socket } from "node:net";
 import { setTimeout as pause } from "node:timers/promises";

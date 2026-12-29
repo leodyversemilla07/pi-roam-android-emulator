@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { keyPackets, touchPacket, VideoReader } from "./scrcpy.ts";
-import { codecOf, videoInput } from "./video-wire.ts";
+import { keyPackets, touchPacket, VideoReader } from "../scrcpy.ts";
+import { codecOf, videoInput } from "../video-wire.ts";
 
 const description = Buffer.from("68323634800000000000021c000004b0", "hex");
 const sps = Buffer.from("000000016742c029", "hex");

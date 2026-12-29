@@ -22,4 +22,4 @@ The plugin controls one local AVD. It does not create AVDs, install APKs, or str
 
 ## License
 
-The plugin is licensed under the [MIT License](LICENSE). The bundled scrcpy server is licensed separately under [Apache 2.0](vendor/scrcpy/LICENSE). See [scrcpy source and attribution](vendor/scrcpy/SOURCE.txt) and the [pi-roam-android MIT notice](vendor/scrcpy/NOTICE-pi-roam-android-MIT).
+The plugin is licensed under the [MIT License](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for the bundled scrcpy binary, its source, and its Apache 2.0 license.
