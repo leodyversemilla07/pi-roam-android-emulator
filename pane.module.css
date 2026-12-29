@@ -1,0 +1,175 @@
+.pane {
+	--line: var(--semantic-color-border-secondary);
+	--muted: var(--semantic-color-text-secondary);
+	--fill: var(--semantic-color-background-fill-secondary);
+	contain: size;
+	box-sizing: border-box;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	color: var(--semantic-color-text-primary);
+	font-size: var(--semantic-typography-ui-secondary-font-size);
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.bar,
+.controls,
+.actions {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+
+.bar,
+.controls {
+	padding: 4px 6px;
+}
+
+.bar {
+	justify-content: space-between;
+	border-bottom: 1px solid var(--line);
+}
+
+.controls {
+	justify-content: center;
+	min-inline-size: 0;
+	margin: 0;
+	border: 0;
+	border-top: 1px solid var(--line);
+}
+
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--muted);
+}
+
+.status::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.status[data-ready="true"]::before {
+	background: var(--semantic-color-text-positive);
+}
+
+.pane button {
+	min-height: 28px;
+	padding: 4px 7px;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.pane button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.pane button:enabled:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+
+.pane button.primary,
+.pane button.primary:enabled:hover {
+	background: var(--semantic-color-background-fill-primary);
+	color: var(--semantic-color-text-on-primary-fill);
+}
+
+.pane button.primary:enabled:hover {
+	opacity: 0.85;
+}
+
+.screen,
+.empty {
+	flex: 1;
+	min-height: 96px;
+	min-width: 0;
+	background: var(--fill);
+}
+
+.screen {
+	position: relative;
+	overflow: clip;
+	touch-action: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.screen img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center;
+	pointer-events: none;
+}
+
+.pane button:focus-visible,
+.screen:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: -2px;
+}
+
+.screen:focus-visible::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--semantic-color-focus-halo);
+	pointer-events: none;
+}
+
+.empty {
+	display: grid;
+	place-items: center;
+	padding: 12px;
+	color: var(--muted);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.viewport {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-height: 96px;
+	min-width: 0;
+}
+
+.liveSurface {
+	position: absolute;
+	inset: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.liveSurface[data-live="true"] {
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.liveSurface canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center;
+	pointer-events: none;
+}
