@@ -1,25 +1,87 @@
 # Pi Roam Android Emulator
 
-Open and control your Android virtual device beside the conversation, without Android Studio or a separate browser tab.
+[![Pi Roam 1.12](https://img.shields.io/badge/Pi%20Roam-1.12-blue)](https://pi.dev) [![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4)](#prerequisites) [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## Open the emulator
+Run and control an Android virtual device beside Chat in [Pi Roam](https://pi.dev). The emulator runs in the background on Windows, so you can test an Android app without opening Android Studio or a separate emulator window.
 
-1. In a Pi Roam Coding session, open the **+** menu beside the pane tabs.
-2. Choose **Android Emulator**.
-3. Select **Start** if Android is offline. Wait for **Live video**, then click to tap or drag to swipe. Use the pane's **Back**, **Home**, and **Recents** controls to navigate. If live video is unavailable, the pane shows **Ready · Screenshots** and still accepts input.
-4. Select **Stop** in the pane when you're done. Closing the pane stops mirroring and leaves Android running.
+[Get started](#get-started) · [Use the emulator](#use-the-emulator) · [Troubleshooting](#troubleshooting) · [Develop the plugin](#develop-the-plugin)
 
-## Requirements
+## What you can do
 
-- Pi Roam 1.12 and a signed-in Pi owner.
-- Android SDK platform-tools (`adb`) and Android Emulator on the same Windows machine as the Pi Roam server. The plugin checks the SDK environment and the standard Windows SDK location.
-- An Android Virtual Device named `pixel36`. This installation uses the Pixel 7 profile and the Android 16 (API 36) Google APIs x86_64 system image.
-- Free local Android emulator console/ADB ports 5580 and 5581.
+- Start or stop the `pixel36` emulator from a Pi Roam Coding pane.
+- Watch its screen over live H.264 video, tap or drag to swipe, and use the pane's Back, Home, and Recents buttons.
+- Keep using the emulator with screenshot updates if the browser can't show live video.
 
-Live video uses H.264 and requires WebCodecs support in the browser. One pane at a time can hold the live stream; other panes can still use screenshots. Video and input use the existing Pi Roam connection and are restricted to the signed-in owner. The plugin opens a temporary loopback ADB tunnel for scrcpy while streaming; it does not create a separate web server or expose an emulator port to the network.
+## Get started
 
-The plugin controls one local AVD. It does not create AVDs, install APKs, or stream audio.
+### Prerequisites
 
-## License
+- **Pi Roam 1.12** running on Windows. Sign in as the Pi owner.
+- **Android SDK Command-Line Tools**, [downloaded from Android Developers](https://developer.android.com/studio#command-tools), and Windows virtualization support for the Android Emulator. See [Android's hardware acceleration guide](https://developer.android.com/studio/run/emulator-acceleration) if the emulator can't start.
+- Local ports **5580** (emulator console) and **5581** (ADB transport) available. A running `pixel36` already using these ports can be reused.
 
-The plugin is licensed under the [MIT License](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for the bundled scrcpy binary, its source, and its Apache 2.0 license.
+The plugin looks for the SDK at `ANDROID_HOME` or, if unset, `%LOCALAPPDATA%\Android\Sdk`.
+
+### 1. Set up the virtual device
+
+Skip this step if you already have an Android Virtual Device (AVD) named `pixel36`. Otherwise, with the Command-Line Tools in the SDK's `cmdline-tools\latest` folder, run in PowerShell:
+
+```powershell
+$sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" }
+$image = 'system-images;android-36;google_apis;x86_64'
+& "$sdk\cmdline-tools\latest\bin\sdkmanager.bat" --licenses
+& "$sdk\cmdline-tools\latest\bin\sdkmanager.bat" 'platform-tools' 'emulator' $image
+& "$sdk\cmdline-tools\latest\bin\avdmanager.bat" create avd --name pixel36 --package $image --device pixel_7
+```
+
+### 2. Install the plugin
+
+With Pi Roam running, install from GitHub:
+
+```powershell
+pi-roam plugin install git:github.com/leodyversemilla07/pi-roam-android-emulator
+```
+
+To update an installation made with that command:
+
+```powershell
+pi-roam plugin update git:github.com/leodyversemilla07/pi-roam-android-emulator
+```
+
+## Use the emulator
+
+1. In a **Coding** session, open the **+** menu beside the pane tabs and select **Android Emulator**.
+2. Select **Start** if the device is offline. Once Android boots, the pane shows **Live video** or **Ready · Screenshots**.
+3. Click to tap or drag to swipe. If you close the pane, mirroring stops but Android keeps running. Select **Stop** to shut down Android.
+
+To install your own APK, use ADB while the emulator is running:
+
+```powershell
+& "$sdk\platform-tools\adb.exe" -s emulator-5580 install -r .\your-app.apk
+```
+
+> [!NOTE]
+> The plugin controls one local AVD. It doesn't create virtual devices, install APKs from the pane, or forward audio. Only one pane can use the live stream at a time; another pane can still use screenshots.
+
+## Troubleshooting
+
+| If you see… | Check… |
+| --- | --- |
+| **Android Emulator** is missing from the menu | Open a Coding session and check that **Pi Roam Android Emulator** is enabled and loaded in Pi Roam's Plugins page. |
+| Android won't start | Run `& "$sdk\emulator\emulator.exe" -list-avds` and check that `pixel36` exists. Also check virtualization support and whether another emulator is using port 5580. |
+| **Ready · Screenshots** | Use a browser with H.264 WebCodecs support and make sure another pane isn't already streaming. You can still tap and swipe in screenshot mode. |
+| The plugin install fails with a symlink permission error | Check whether the Windows account running Pi Roam can create symbolic links. This is separate from Android or ADB permissions. |
+
+## Develop the plugin
+
+Use Node.js **26.15.1 or newer**. The plugin facets and runtime are at the repository root; tests live in `test/`.
+
+```powershell
+git clone https://github.com/leodyversemilla07/pi-roam-android-emulator.git
+cd pi-roam-android-emulator
+npm ci --ignore-scripts
+npm run check
+npm test
+```
+
+The server verifies the target AVD before using ADB. The live stream and input run through Pi Roam's owner-only connection; the plugin uses a temporary loopback ADB tunnel, not a separate public port. The bundled scrcpy server in `scrcpy/` is ready to use without a runtime download. See [third-party notices](THIRD-PARTY-NOTICES.md) for its source and license.
