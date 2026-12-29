@@ -19,3 +19,7 @@ Open and control your Android virtual device beside the conversation, without An
 Live video uses H.264 and requires WebCodecs support in the browser. One pane at a time can hold the live stream; other panes can still use screenshots. Video and input use the existing Pi Roam connection and are restricted to the signed-in owner. The plugin opens a temporary loopback ADB tunnel for scrcpy while streaming; it does not create a separate web server or expose an emulator port to the network.
 
 The plugin controls one local AVD. It does not create AVDs, install APKs, or stream audio.
+
+## License
+
+The plugin is licensed under the [MIT License](LICENSE). The bundled scrcpy server is licensed separately under [Apache 2.0](vendor/scrcpy/LICENSE). See [scrcpy source and attribution](vendor/scrcpy/SOURCE.txt) and the [pi-roam-android MIT notice](vendor/scrcpy/NOTICE-pi-roam-android-MIT).
